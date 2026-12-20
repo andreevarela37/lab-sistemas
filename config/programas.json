@@ -1,0 +1,2078 @@
+{
+  "categorias": [
+    {
+      "nombre": "Java",
+      "programas": [
+        {
+          "nombre": "JDK 21 (Temurin)",
+          "origen": "winget",
+          "id": "EclipseAdoptium.Temurin.21.JDK",
+          "base": true,
+          "comprobar": "javac -version",
+          "variables": {
+            "JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-21*"
+          }
+        },
+        {
+          "nombre": "JDK 25 (Temurin)",
+          "origen": "winget",
+          "id": "EclipseAdoptium.Temurin.25.JDK",
+          "base": false
+        },
+        {
+          "nombre": "JDK 17 (Temurin)",
+          "origen": "winget",
+          "id": "EclipseAdoptium.Temurin.17.JDK",
+          "base": false
+        },
+        {
+          "nombre": "JDK 8 (Temurin)",
+          "origen": "winget",
+          "id": "EclipseAdoptium.Temurin.8.JDK",
+          "base": false
+        },
+        {
+          "nombre": "NetBeans (incluye GUI Builder)",
+          "origen": "winget",
+          "id": "Apache.NetBeans",
+          "base": true,
+          "alcance": "auto",
+          "sinDependencias": true,
+          "requiere": "JDK 21 (Temurin)"
+        },
+        {
+          "nombre": "Eclipse para Java",
+          "origen": "winget",
+          "id": "EclipseFoundation.Eclipse.Java",
+          "base": true,
+          "complementos": [
+            "org.eclipse.wb.swing.feature.feature.group"
+          ],
+          "accesos": [
+            {
+              "nombre": "Eclipse",
+              "ruta": "C:\\Program Files\\WinGet\\Packages\\EclipseFoundation.Eclipse.Java_*\\eclipse\\eclipse.exe"
+            }
+          ]
+        },
+        {
+          "nombre": "IntelliJ IDEA",
+          "origen": "winget",
+          "id": "JetBrains.IntelliJIDEA",
+          "base": true
+        },
+        {
+          "nombre": "BlueJ",
+          "origen": "winget",
+          "id": "BlueJTeam.BlueJ",
+          "base": false,
+          "alcance": "auto"
+        },
+        {
+          "nombre": "Scene Builder (JavaFX)",
+          "origen": "winget",
+          "id": "Gluon.SceneBuilder",
+          "base": true,
+          "alcance": "user"
+        },
+        {
+          "nombre": "Maven",
+          "origen": "zip",
+          "base": true,
+          "comprobar": "mvn -version",
+          "url": "https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.zip",
+          "sha256": "2de8fb0ea3128cf57d070602a2aa05821647943e1e09bd36f29eb1f7b2bd935d",
+          "destino": "C:\\Program Files\\Lab\\maven",
+          "path": [
+            "C:\\Program Files\\Lab\\maven\\bin"
+          ],
+          "requiere": "JDK 21 (Temurin)"
+        },
+        {
+          "nombre": "Gradle",
+          "origen": "zip",
+          "base": true,
+          "comprobar": "gradle -version",
+          "url": "https://services.gradle.org/distributions/gradle-9.9.4-bin.zip",
+          "sha256": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+          "destino": "C:\\Program Files\\Lab\\gradle",
+          "path": [
+            "C:\\Program Files\\Lab\\gradle\\bin"
+          ],
+          "requiere": "JDK 21 (Temurin)"
+        },
+        {
+          "nombre": "SDK de JavaFX",
+          "origen": "zip",
+          "base": true,
+          "url": "https://download2.gluonhq.com/openjfx/21.0.11/openjfx-21.0.11_windows-x64_bin-sdk.zip",
+          "sha256": "6c2f94edb3180ea45253d689ee2fe4d4b0f6d2fcd979bd594990ebc398939ff5",
+          "destino": "C:\\Program Files\\Lab\\javafx",
+          "variables": {
+            "PATH_TO_FX": "C:\\Program Files\\Lab\\javafx\\lib"
+          }
+        },
+        {
+          "nombre": "Apache Tomcat",
+          "origen": "zip",
+          "base": true,
+          "url": "https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63-windows-x64.zip",
+          "sha256": "a62518d74abef9cc8e029a735e3e50b66dc10045f0d7da7a8257697adcd4cf73",
+          "destino": "C:\\Lab\\tomcat",
+          "requiere": "JDK 21 (Temurin)",
+          "conservar": true
+        }
+      ]
+    },
+    {
+      "nombre": "C, C++ y C#",
+      "programas": [
+        {
+          "nombre": "Code::Blocks + MinGW",
+          "origen": "winget",
+          "id": "CodeBlocks.CodeBlocks.MinGW",
+          "base": true,
+          "path": [
+            "C:\\Program Files\\CodeBlocks\\MinGW\\bin"
+          ],
+          "comprobar": "g++ --version"
+        },
+        {
+          "nombre": "Visual Studio Community",
+          "origen": "winget",
+          "id": "Microsoft.VisualStudio.Community",
+          "base": true,
+          "cargas": [
+            "Microsoft.VisualStudio.Workload.NativeDesktop",
+            "Microsoft.VisualStudio.Workload.ManagedDesktop",
+            "Microsoft.VisualStudio.Workload.NetWeb",
+            "Microsoft.VisualStudio.Workload.Data"
+          ],
+          "minutos": 180
+        },
+        {
+          "nombre": ".NET SDK 10",
+          "origen": "winget",
+          "id": "Microsoft.DotNet.SDK.10",
+          "base": true,
+          "comprobar": "dotnet --list-sdks"
+        },
+        {
+          "nombre": ".NET SDK 8 (sin soporte)",
+          "origen": "winget",
+          "id": "Microsoft.DotNet.SDK.8",
+          "base": false
+        },
+        {
+          "nombre": "CMake",
+          "origen": "winget",
+          "id": "Kitware.CMake",
+          "base": true,
+          "comprobar": "cmake --version"
+        },
+        {
+          "nombre": "Ninja",
+          "origen": "winget",
+          "id": "Ninja-build.Ninja",
+          "base": false
+        },
+        {
+          "nombre": "LLVM / Clang",
+          "origen": "winget",
+          "id": "LLVM.LLVM",
+          "base": false,
+          "alcance": "auto"
+        },
+        {
+          "nombre": "MSYS2",
+          "origen": "winget",
+          "id": "MSYS2.MSYS2",
+          "base": false
+        },
+        {
+          "nombre": "Dev-C++ (Embarcadero)",
+          "origen": "winget",
+          "id": "Embarcadero.Dev-C++",
+          "base": false
+        },
+        {
+          "nombre": "Qt Creator",
+          "origen": "local",
+          "base": false,
+          "manual": true
+        }
+      ]
+    },
+    {
+      "nombre": "Editores y control de versiones",
+      "programas": [
+        {
+          "nombre": "Visual Studio Code",
+          "origen": "winget",
+          "id": "Microsoft.VisualStudioCode",
+          "base": true,
+          "comprobar": "code --version"
+        },
+        {
+          "nombre": "Git",
+          "origen": "winget",
+          "id": "Git.Git",
+          "base": true,
+          "comprobar": "git --version"
+        },
+        {
+          "nombre": "GitHub Desktop",
+          "origen": "winget",
+          "id": "GitHub.GitHubDesktop",
+          "base": true
+        },
+        {
+          "nombre": "GitHub CLI",
+          "origen": "winget",
+          "id": "GitHub.cli",
+          "base": false
+        },
+        {
+          "nombre": "Notepad++",
+          "origen": "winget",
+          "id": "Notepad++.Notepad++",
+          "base": true
+        },
+        {
+          "nombre": "Sublime Text",
+          "origen": "winget",
+          "id": "SublimeHQ.SublimeText.4",
+          "base": false
+        }
+      ]
+    },
+    {
+      "nombre": "Web y JavaScript",
+      "programas": [
+        {
+          "nombre": "Node.js LTS",
+          "origen": "winget",
+          "id": "OpenJS.NodeJS.LTS",
+          "base": true,
+          "comprobar": "node --version",
+          "npm": [
+            "typescript",
+            "pnpm",
+            "@angular/cli",
+            "nodemon",
+            "live-server",
+            "@nestjs/cli",
+            "newman",
+            "json-server"
+          ]
+        },
+        {
+          "nombre": "XAMPP",
+          "origen": "winget",
+          "id": "ApacheFriends.Xampp.8.2",
+          "base": true,
+          "path": [
+            "C:\\xampp\\php"
+          ],
+          "comprobar": "php --version",
+          "protegido": {
+            "carpeta": "C:\\xampp",
+            "escribibles": [
+              "htdocs",
+              "mysql\\data",
+              "tmp",
+              "apache\\logs",
+              "phpMyAdmin\\tmp",
+              "xampp-control.ini",
+              "xampp-control.log"
+            ]
+          }
+        },
+        {
+          "nombre": "Composer",
+          "origen": "zip",
+          "base": true,
+          "comprobar": "composer --version",
+          "url": "https://getcomposer.org/download/2.11.4/composer.phar",
+          "sha256": "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de",
+          "destino": "C:\\Program Files\\Lab\\composer",
+          "archivoFinal": "composer.phar",
+          "requiere": "XAMPP",
+          "lanzador": {
+            "nombre": "composer.bat",
+            "texto": "@php \"%~dp0composer.phar\" %*"
+          },
+          "path": [
+            "C:\\Program Files\\Lab\\composer"
+          ]
+        },
+        {
+          "nombre": "Bun",
+          "origen": "winget",
+          "id": "Oven-sh.Bun",
+          "base": false
+        },
+        {
+          "nombre": "Deno",
+          "origen": "winget",
+          "id": "DenoLand.Deno",
+          "base": false
+        },
+        {
+          "nombre": "Postman",
+          "origen": "winget",
+          "id": "Postman.Postman",
+          "base": true,
+          "alcance": "user"
+        },
+        {
+          "nombre": "Bruno",
+          "origen": "winget",
+          "id": "Bruno.Bruno",
+          "base": false
+        },
+        {
+          "nombre": "Figma",
+          "origen": "winget",
+          "id": "Figma.Figma",
+          "base": true
+        },
+        {
+          "nombre": "Google Chrome",
+          "origen": "winget",
+          "id": "Google.Chrome",
+          "base": true
+        },
+        {
+          "nombre": "Firefox",
+          "origen": "winget",
+          "id": "Mozilla.Firefox",
+          "base": true
+        }
+      ]
+    },
+    {
+      "nombre": "Python, datos e IA",
+      "programas": [
+        {
+          "nombre": "Python 3.13",
+          "origen": "winget",
+          "id": "Python.Python.3.13",
+          "base": true,
+          "comprobar": "py --version"
+        },
+        {
+          "nombre": "Anaconda",
+          "origen": "winget",
+          "id": "Anaconda.Anaconda3",
+          "base": true,
+          "minutos": 60
+        },
+        {
+          "nombre": "PyCharm Community",
+          "origen": "winget",
+          "id": "JetBrains.PyCharm.Community",
+          "base": true
+        },
+        {
+          "nombre": "R",
+          "origen": "winget",
+          "id": "RProject.R",
+          "base": true
+        },
+        {
+          "nombre": "RStudio",
+          "origen": "winget",
+          "id": "Posit.RStudio",
+          "base": true
+        },
+        {
+          "nombre": "GNU Octave",
+          "origen": "winget",
+          "id": "GNU.Octave",
+          "base": true
+        },
+        {
+          "nombre": "Power BI Desktop",
+          "origen": "winget",
+          "id": "Microsoft.PowerBI",
+          "base": true
+        },
+        {
+          "nombre": "Orange",
+          "origen": "winget",
+          "id": "UniversityOfLjubljana.Orange",
+          "base": false
+        },
+        {
+          "nombre": "KNIME",
+          "origen": "winget",
+          "id": "Knime.AnalyticsPlatform.LTS",
+          "base": false
+        },
+        {
+          "nombre": "Ollama",
+          "origen": "winget",
+          "id": "Ollama.Ollama",
+          "base": false,
+          "alcance": "user"
+        },
+        {
+          "nombre": "Weka",
+          "origen": "winget",
+          "id": "UniversityOfWaikato.Weka",
+          "base": true,
+          "alcance": "auto"
+        },
+        {
+          "nombre": "Tableau Public",
+          "origen": "winget",
+          "id": "Tableau.Public",
+          "base": false
+        },
+        {
+          "nombre": "uv",
+          "origen": "winget",
+          "id": "astral-sh.uv",
+          "base": false
+        }
+      ]
+    },
+    {
+      "nombre": "Bases de datos",
+      "programas": [
+        {
+          "nombre": "SQL Server 2022 Express",
+          "origen": "winget",
+          "id": "Microsoft.SQLServer.2022.Express",
+          "base": true,
+          "pideClave": "sa",
+          "alcance": "auto",
+          "especial": "sqlserver",
+          "minutos": 60
+        },
+        {
+          "nombre": "SQL Server Management Studio 22",
+          "origen": "winget",
+          "id": "Microsoft.SQLServerManagementStudio.22",
+          "base": true,
+          "minutos": 60
+        },
+        {
+          "nombre": "Oracle XE 21c",
+          "origen": "local",
+          "base": true,
+          "pideClave": "SYSTEM",
+          "archivo": [
+            "OracleXE21*.zip",
+            "*oracle*xe*21*.zip"
+          ],
+          "argumentos": "",
+          "detectar": [
+            "C:\\app\\*\\product\\21*\\dbhomeXE\\bin\\oracle.exe"
+          ],
+          "especial": "oracle",
+          "minutos": 120,
+          "nota": "SQL Developer es el cliente; esta es la base de datos",
+          "oracle": {
+            "sid": "XE",
+            "carpeta": "C:\\app\\LabOracle\\product\\21.0.0"
+          },
+          "url": "https://download.oracle.com/otn-pub/otn_software/db-express/OracleXE213_Win64.zip",
+          "sha256": "939742c3305c466566a55f607638621b6aa7033a183175f6bcd6cffb48e6bc3f"
+        },
+        {
+          "nombre": "Oracle Free 26ai",
+          "origen": "local",
+          "base": false,
+          "pideClave": "SYSTEM",
+          "archivo": [
+            "*oracle*free*.zip",
+            "*win*x64*free*.zip"
+          ],
+          "argumentos": "",
+          "detectar": [
+            "C:\\app\\LabOracle\\product\\26ai\\dbhomeFree\\bin\\oracle.exe"
+          ],
+          "especial": "oracle",
+          "minutos": 90,
+          "nota": "No puede convivir con Oracle XE",
+          "alternativa": true,
+          "oracle": {
+            "sid": "FREE",
+            "carpeta": "C:\\app\\LabOracle\\product\\26ai"
+          }
+        },
+        {
+          "nombre": "Oracle SQL Developer",
+          "origen": "winget",
+          "id": "Oracle.SQLDeveloper",
+          "base": true,
+          "accesos": [
+            {
+              "nombre": "SQL Developer",
+              "ruta": "C:\\Program Files\\WinGet\\Packages\\Oracle.SQLDeveloper_*\\sqldeveloper\\sqldeveloper.exe"
+            }
+          ]
+        },
+        {
+          "nombre": "MongoDB Server",
+          "origen": "winget",
+          "id": "MongoDB.Server",
+          "base": true
+        },
+        {
+          "nombre": "MongoDB Shell",
+          "origen": "winget",
+          "id": "MongoDB.Shell",
+          "base": true,
+          "comprobar": "mongosh --version"
+        },
+        {
+          "nombre": "MongoDB Compass",
+          "origen": "winget",
+          "id": "MongoDB.Compass.Full",
+          "base": true
+        },
+        {
+          "nombre": "MongoDB Database Tools",
+          "origen": "winget",
+          "id": "MongoDB.DatabaseTools",
+          "base": true
+        },
+        {
+          "nombre": "MySQL Workbench",
+          "origen": "winget",
+          "id": "Oracle.MySQLWorkbench",
+          "base": true
+        },
+        {
+          "nombre": "MySQL Server (choca con XAMPP)",
+          "origen": "winget",
+          "id": "Oracle.MySQL",
+          "base": false,
+          "nota": "Se configura despues con MySQL Configurator"
+        },
+        {
+          "nombre": "PostgreSQL 17",
+          "origen": "winget",
+          "id": "PostgreSQL.PostgreSQL.17",
+          "base": true,
+          "pideClave": "postgres",
+          "especial": "postgres"
+        },
+        {
+          "nombre": "DBeaver",
+          "origen": "winget",
+          "id": "DBeaver.DBeaver.Community",
+          "base": true
+        },
+        {
+          "nombre": "DB Browser for SQLite",
+          "origen": "winget",
+          "id": "DBBrowserForSQLite.DBBrowserForSQLite",
+          "base": true
+        },
+        {
+          "nombre": "Redis",
+          "origen": "winget",
+          "id": "Redis.Redis",
+          "base": false
+        },
+        {
+          "nombre": "Neo4j Desktop",
+          "origen": "winget",
+          "id": "Neo4j.Neo4jDesktop",
+          "base": false
+        }
+      ]
+    },
+    {
+      "nombre": "Redes y seguridad",
+      "programas": [
+        {
+          "nombre": "Cisco Packet Tracer",
+          "origen": "local",
+          "base": true,
+          "archivo": [
+            "*Packet*Tracer*.exe"
+          ],
+          "argumentos": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+          "detectar": [
+            "C:\\Program Files\\Cisco Packet Tracer*\\bin\\PacketTracer*.exe"
+          ],
+          "nota": "La descarga oficial pide cuenta de NetAcad",
+          "firmante": "Cisco Systems|Cisco Technology"
+        },
+        {
+          "nombre": "GNS3",
+          "origen": "local",
+          "base": false,
+          "manual": true
+        },
+        {
+          "nombre": "Wireshark",
+          "origen": "winget",
+          "id": "WiresharkFoundation.Wireshark",
+          "base": true,
+          "servicio": {
+            "nombre": "npcap",
+            "aviso": "falta Npcap para capturar trafico: instalalo a mano desde npcap.com"
+          }
+        },
+        {
+          "nombre": "Npcap",
+          "origen": "local",
+          "base": false,
+          "manual": true,
+          "nota": "Lo necesita Wireshark. La version gratuita no admite instalacion silenciosa"
+        },
+        {
+          "nombre": "Nmap",
+          "origen": "winget",
+          "id": "Insecure.Nmap",
+          "base": true,
+          "alcance": "auto",
+          "servicio": {
+            "nombre": "npcap",
+            "aviso": "falta Npcap para capturar trafico: instalalo a mano desde npcap.com"
+          }
+        },
+        {
+          "nombre": "PuTTY",
+          "origen": "winget",
+          "id": "PuTTY.PuTTY",
+          "base": true
+        },
+        {
+          "nombre": "WinSCP",
+          "origen": "winget",
+          "id": "WinSCP.WinSCP",
+          "base": true
+        },
+        {
+          "nombre": "FileZilla",
+          "origen": "local",
+          "base": false,
+          "archivo": [
+            "FileZilla_*setup.exe"
+          ],
+          "argumentos": "/S /user=all",
+          "detectar": [
+            "C:\\Program Files\\FileZilla FTP Client\\filezilla.exe"
+          ]
+        },
+        {
+          "nombre": "MobaXterm",
+          "origen": "winget",
+          "id": "Mobatek.MobaXterm",
+          "base": false,
+          "alcance": "auto"
+        },
+        {
+          "nombre": "Advanced IP Scanner",
+          "origen": "winget",
+          "id": "Famatech.AdvancedIPScanner",
+          "base": false
+        },
+        {
+          "nombre": "Angry IP Scanner",
+          "origen": "winget",
+          "id": "angryziber.AngryIPScanner",
+          "base": true
+        },
+        {
+          "nombre": "iPerf3",
+          "origen": "winget",
+          "id": "ar51an.iPerf3",
+          "base": true
+        },
+        {
+          "nombre": "OpenVPN",
+          "origen": "winget",
+          "id": "OpenVPNTechnologies.OpenVPN",
+          "base": false
+        },
+        {
+          "nombre": "OWASP ZAP",
+          "origen": "winget",
+          "id": "ZAP.ZAP",
+          "base": true,
+          "alcance": "auto"
+        },
+        {
+          "nombre": "Burp Suite Community",
+          "origen": "winget",
+          "id": "PortSwigger.BurpSuite.Community",
+          "base": false
+        },
+        {
+          "nombre": "KeePassXC",
+          "origen": "winget",
+          "id": "KeePassXCTeam.KeePassXC",
+          "base": true
+        },
+        {
+          "nombre": "Gpg4win",
+          "origen": "winget",
+          "id": "GnuPG.Gpg4win",
+          "base": true
+        },
+        {
+          "nombre": "OpenSSL",
+          "origen": "winget",
+          "id": "ShiningLight.OpenSSL.Light",
+          "base": true
+        },
+        {
+          "nombre": "VeraCrypt",
+          "origen": "winget",
+          "id": "IDRIX.VeraCrypt",
+          "base": false
+        },
+        {
+          "nombre": "Autopsy",
+          "origen": "winget",
+          "id": "SleuthKit.Autopsy",
+          "base": false
+        }
+      ]
+    },
+    {
+      "nombre": "Sistemas operativos y nube",
+      "programas": [
+        {
+          "nombre": "VirtualBox",
+          "origen": "winget",
+          "id": "Oracle.VirtualBox",
+          "base": true
+        },
+        {
+          "nombre": "WSL",
+          "origen": "winget",
+          "id": "Microsoft.WSL",
+          "base": true
+        },
+        {
+          "nombre": "Docker Desktop",
+          "origen": "winget",
+          "id": "Docker.DockerDesktop",
+          "base": false
+        },
+        {
+          "nombre": "PowerShell 7",
+          "origen": "winget",
+          "id": "Microsoft.PowerShell",
+          "base": true
+        },
+        {
+          "nombre": "Windows Terminal",
+          "origen": "winget",
+          "id": "Microsoft.WindowsTerminal",
+          "base": true
+        },
+        {
+          "nombre": "Sysinternals",
+          "origen": "winget",
+          "id": "Microsoft.Sysinternals.Suite",
+          "base": false
+        },
+        {
+          "nombre": "Rufus",
+          "origen": "winget",
+          "id": "Rufus.Rufus",
+          "base": false
+        },
+        {
+          "nombre": "AWS CLI",
+          "origen": "winget",
+          "id": "Amazon.AWSCLI",
+          "base": false
+        },
+        {
+          "nombre": "Azure CLI",
+          "origen": "winget",
+          "id": "Microsoft.AzureCLI",
+          "base": false
+        },
+        {
+          "nombre": "VMware Workstation Pro",
+          "origen": "local",
+          "base": true,
+          "nota": "No esta en winget; la descarga oficial pide cuenta de Broadcom",
+          "archivo": [
+            "VMware-workstation-*.exe"
+          ],
+          "argumentos": "/s /v\"/qn EULAS_AGREED=1 AUTOSOFTWAREUPDATE=0 REBOOT=ReallySuppress\"",
+          "detectar": [
+            "C:\\Program Files*\\VMware\\VMware Workstation\\vmware.exe"
+          ],
+          "firmante": "VMware|Broadcom"
+        },
+        {
+          "nombre": "Ubuntu 24.04 para WSL",
+          "origen": "winget",
+          "id": "Canonical.Ubuntu.2404",
+          "base": true
+        },
+        {
+          "nombre": "Vagrant",
+          "origen": "winget",
+          "id": "Hashicorp.Vagrant",
+          "base": false
+        },
+        {
+          "nombre": "Terraform",
+          "origen": "winget",
+          "id": "Hashicorp.Terraform",
+          "base": false
+        },
+        {
+          "nombre": "kubectl",
+          "origen": "winget",
+          "id": "Kubernetes.kubectl",
+          "base": false
+        },
+        {
+          "nombre": "minikube",
+          "origen": "winget",
+          "id": "Kubernetes.minikube",
+          "base": false
+        },
+        {
+          "nombre": "Imagenes ISO (Ubuntu Server, Windows Server, Kali)",
+          "origen": "local",
+          "base": false,
+          "nota": "Copiar a la carpeta de maquinas virtuales",
+          "manual": true
+        }
+      ]
+    },
+    {
+      "nombre": "Movil y videojuegos",
+      "programas": [
+        {
+          "nombre": "Android Studio",
+          "origen": "winget",
+          "id": "Google.AndroidStudio",
+          "base": true,
+          "minutos": 60
+        },
+        {
+          "nombre": "SDK de Flutter",
+          "origen": "zip",
+          "base": false,
+          "url": "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.3-stable.zip",
+          "sha256": "83e0f5179acbef95a2f01db609753820296834fb7b4e15907a425726fb9963b3",
+          "destino": "C:\\Lab\\flutter",
+          "conservar": true,
+          "pathUsuario": [
+            "C:\\Lab\\flutter\\bin"
+          ]
+        },
+        {
+          "nombre": "Unity Hub",
+          "origen": "winget",
+          "id": "Unity.UnityHub",
+          "base": false
+        },
+        {
+          "nombre": "Godot",
+          "origen": "winget",
+          "id": "GodotEngine.GodotEngine",
+          "base": false
+        },
+        {
+          "nombre": "Blender",
+          "origen": "winget",
+          "id": "BlenderFoundation.Blender",
+          "base": false
+        }
+      ]
+    },
+    {
+      "nombre": "Electronica y hardware",
+      "programas": [
+        {
+          "nombre": "Arduino IDE",
+          "origen": "winget",
+          "id": "ArduinoSA.IDE.stable",
+          "base": true
+        },
+        {
+          "nombre": "Logisim-evolution",
+          "origen": "winget",
+          "id": "logisim-evolution.logisim-evolution",
+          "base": true
+        },
+        {
+          "nombre": "Fritzing",
+          "origen": "local",
+          "base": false,
+          "manual": true
+        },
+        {
+          "nombre": "KiCad",
+          "origen": "winget",
+          "id": "KiCad.KiCad",
+          "base": false
+        },
+        {
+          "nombre": "Proteus",
+          "origen": "local",
+          "base": false,
+          "nota": "Requiere licencia",
+          "manual": true
+        },
+        {
+          "nombre": "MATLAB",
+          "origen": "local",
+          "base": false,
+          "nota": "Requiere licencia",
+          "manual": true
+        },
+        {
+          "nombre": "Digital (hneemann)",
+          "origen": "zip",
+          "base": true,
+          "url": "https://github.com/hneemann/Digital/releases/download/v0.31/Digital.zip",
+          "sha256": "12f014c8b99140554f8f7464ebc771bbe3de6af39c83c20463492bcb892afc69",
+          "destino": "C:\\Program Files\\Lab\\digital",
+          "requiere": "JDK 21 (Temurin)",
+          "accesos": [
+            {
+              "nombre": "Digital",
+              "ruta": "C:\\Program Files\\Eclipse Adoptium\\jdk-21*\\bin\\javaw.exe",
+              "argumentos": "-jar \"C:\\Program Files\\Lab\\digital\\Digital.jar\""
+            }
+          ]
+        },
+        {
+          "nombre": "GHDL (VHDL)",
+          "origen": "winget",
+          "id": "ghdl.ghdl.ucrt64.mcode",
+          "base": true
+        },
+        {
+          "nombre": "GTKWave",
+          "origen": "zip",
+          "base": true,
+          "url": "https://downloads.sourceforge.net/project/gtkwave/gtkwave-3.3.100-bin-win64/gtkwave-3.3.100-bin-win64.zip",
+          "sha256": "cace98e9c1e5bb6ab74ac2c4c1a2913617b6db7071418d052d2cf999a1acf39d",
+          "destino": "C:\\Program Files\\Lab\\gtkwave",
+          "path": [
+            "C:\\Program Files\\Lab\\gtkwave\\bin"
+          ],
+          "accesos": [
+            {
+              "nombre": "GTKWave",
+              "ruta": "C:\\Program Files\\Lab\\gtkwave\\bin\\gtkwave.exe"
+            }
+          ]
+        },
+        {
+          "nombre": "Intel Quartus Prime Lite",
+          "origen": "local",
+          "base": false,
+          "nota": "Descarga muy grande",
+          "archivo": [
+            "QuartusLiteSetup*.exe"
+          ],
+          "argumentos": "--mode unattended --unattendedmodeui none --accept_eula 1",
+          "detectar": [
+            "C:\\*\\*\\quartus\\bin64\\quartus.exe"
+          ],
+          "minutos": 120
+        },
+        {
+          "nombre": "Mosquitto (MQTT)",
+          "origen": "winget",
+          "id": "EclipseFoundation.Mosquitto",
+          "base": false
+        },
+        {
+          "nombre": "MQTT Explorer",
+          "origen": "winget",
+          "id": "thomasnordquist.MQTT-Explorer",
+          "base": false,
+          "alcance": "user"
+        }
+      ]
+    },
+    {
+      "nombre": "Algoritmos, analisis y modelado",
+      "programas": [
+        {
+          "nombre": "PSeInt",
+          "origen": "local",
+          "base": true,
+          "archivo": [
+            "pseint*.exe"
+          ],
+          "argumentos": "/S",
+          "detectar": [
+            "C:\\Program Files*\\PSeInt\\wxPSeInt.exe"
+          ],
+          "minutos": 10,
+          "nota": "Instalacion silenciosa por confirmar en el piloto",
+          "url": "https://downloads.sourceforge.net/project/pseint/20250218/pseint-w64-20250218.exe",
+          "sha256": "f172ed85d5cf4221cbd8346a4b349d048ce55888295447d9ddd02cef3fc32f38"
+        },
+        {
+          "nombre": "StarUML",
+          "origen": "winget",
+          "id": "MKLabs.StarUML",
+          "base": true
+        },
+        {
+          "nombre": "draw.io",
+          "origen": "winget",
+          "id": "JGraph.Draw",
+          "base": true
+        },
+        {
+          "nombre": "Bizagi Modeler",
+          "origen": "local",
+          "base": false,
+          "manual": true
+        },
+        {
+          "nombre": "ProjectLibre",
+          "origen": "winget",
+          "id": "ProjectLibre.ProjectLibre",
+          "base": true
+        },
+        {
+          "nombre": "Graphviz",
+          "origen": "winget",
+          "id": "Graphviz.Graphviz",
+          "base": true
+        },
+        {
+          "nombre": "GanttProject",
+          "origen": "winget",
+          "id": "GanttProject.GanttProject",
+          "base": false
+        },
+        {
+          "nombre": "Scratch",
+          "origen": "winget",
+          "id": "MITMediaLab.Scratch.3",
+          "base": false
+        },
+        {
+          "nombre": "Visual Paradigm Community",
+          "origen": "local",
+          "base": false,
+          "manual": true
+        }
+      ]
+    },
+    {
+      "nombre": "Uso general",
+      "programas": [
+        {
+          "nombre": "7-Zip",
+          "origen": "winget",
+          "id": "7zip.7zip",
+          "base": true
+        },
+        {
+          "nombre": "Adobe Reader",
+          "origen": "winget",
+          "id": "Adobe.Acrobat.Reader.64-bit",
+          "base": true
+        },
+        {
+          "nombre": "LibreOffice",
+          "origen": "winget",
+          "id": "TheDocumentFoundation.LibreOffice",
+          "base": false
+        },
+        {
+          "nombre": "VLC",
+          "origen": "winget",
+          "id": "VideoLAN.VLC",
+          "base": true
+        },
+        {
+          "nombre": "OBS Studio",
+          "origen": "winget",
+          "id": "OBSProject.OBSStudio",
+          "base": false
+        },
+        {
+          "nombre": "Zoom",
+          "origen": "winget",
+          "id": "Zoom.Zoom",
+          "base": false
+        },
+        {
+          "nombre": "Visual C++ Redistributable",
+          "origen": "winget",
+          "id": "Microsoft.VCRedist.2015+.x64",
+          "base": true
+        },
+        {
+          "nombre": "Microsoft 365",
+          "origen": "winget",
+          "id": "Microsoft.Office",
+          "base": false,
+          "nota": "Requiere licencia"
+        },
+        {
+          "nombre": "Teams",
+          "origen": "winget",
+          "id": "Microsoft.Teams",
+          "base": false
+        },
+        {
+          "nombre": "ShareX",
+          "origen": "winget",
+          "id": "ShareX.ShareX",
+          "base": false
+        },
+        {
+          "nombre": "GIMP",
+          "origen": "winget",
+          "id": "GIMP.GIMP.3",
+          "base": false
+        },
+        {
+          "nombre": "Inkscape",
+          "origen": "winget",
+          "id": "Inkscape.Inkscape",
+          "base": false
+        }
+      ]
+    },
+    {
+      "nombre": "Lenguajes y compiladores",
+      "programas": [
+        {
+          "nombre": "Flex y Bison",
+          "origen": "winget",
+          "id": "WinFlexBison.win_flex_bison",
+          "base": true
+        },
+        {
+          "nombre": "ANTLR 4",
+          "origen": "zip",
+          "base": true,
+          "url": "https://www.antlr.org/download/antlr-4.13.2-complete.jar",
+          "sha256": "eae2dfa119a64327444672aff63e9ec35a20180dc5b8090b7a6ab85125df4d76",
+          "destino": "C:\\Program Files\\Lab\\antlr",
+          "archivoFinal": "antlr.jar",
+          "requiere": "JDK 21 (Temurin)",
+          "lanzador": {
+            "nombre": "antlr4.bat",
+            "texto": "@java -jar \"%~dp0antlr.jar\" %*"
+          },
+          "path": [
+            "C:\\Program Files\\Lab\\antlr"
+          ]
+        },
+        {
+          "nombre": "JFLAP",
+          "origen": "zip",
+          "base": true,
+          "url": "https://www.jflap.org/jflaptmp/july27-18/JFLAP7.1.jar",
+          "sha256": "a22c095ddc56b18163e8ebeeef165b3a04cb570f35eb46b96105166e06c99406",
+          "destino": "C:\\Program Files\\Lab\\jflap",
+          "archivoFinal": "JFLAP.jar",
+          "requiere": "JDK 21 (Temurin)",
+          "accesos": [
+            {
+              "nombre": "JFLAP",
+              "ruta": "C:\\Program Files\\Eclipse Adoptium\\jdk-21*\\bin\\javaw.exe",
+              "argumentos": "-jar \"C:\\Program Files\\Lab\\jflap\\JFLAP.jar\""
+            }
+          ]
+        },
+        {
+          "nombre": "Racket",
+          "origen": "winget",
+          "id": "Racket.Racket",
+          "base": true
+        },
+        {
+          "nombre": "Go",
+          "origen": "winget",
+          "id": "GoLang.Go",
+          "base": false
+        },
+        {
+          "nombre": "Rust",
+          "origen": "winget",
+          "id": "Rustlang.Rustup",
+          "base": false,
+          "alcance": "user"
+        },
+        {
+          "nombre": "Haskell (GHCup)",
+          "origen": "local",
+          "base": false,
+          "manual": true
+        },
+        {
+          "nombre": "Ruby",
+          "origen": "winget",
+          "id": "RubyInstallerTeam.RubyWithDevKit.3.4",
+          "base": false
+        },
+        {
+          "nombre": "NASM",
+          "origen": "winget",
+          "id": "NASM.NASM",
+          "base": true,
+          "comprobar": "nasm -v"
+        },
+        {
+          "nombre": "SWI-Prolog",
+          "origen": "winget",
+          "id": "SWI-Prolog.SWI-Prolog",
+          "base": true
+        }
+      ]
+    },
+    {
+      "nombre": "Arquitectura e instalaciones",
+      "programas": [
+        {
+          "nombre": "MARS (MIPS)",
+          "origen": "zip",
+          "base": true,
+          "url": "https://github.com/dpetersanderson/MARS/releases/download/v.4.5.1/Mars4_5.jar",
+          "sha256": "ac340b676ba2b62246b9df77e62f81ad4447bcfd329ab539716bcd09950b7096",
+          "destino": "C:\\Program Files\\Lab\\mars",
+          "archivoFinal": "Mars.jar",
+          "requiere": "JDK 21 (Temurin)",
+          "accesos": [
+            {
+              "nombre": "MARS",
+              "ruta": "C:\\Program Files\\Eclipse Adoptium\\jdk-21*\\bin\\javaw.exe",
+              "argumentos": "-jar \"C:\\Program Files\\Lab\\mars\\Mars.jar\""
+            }
+          ]
+        },
+        {
+          "nombre": "emu8086",
+          "origen": "local",
+          "base": false,
+          "nota": "Version de prueba",
+          "manual": true
+        },
+        {
+          "nombre": "CADe SIMU",
+          "origen": "local",
+          "base": false,
+          "manual": true
+        },
+        {
+          "nombre": "DIALux evo",
+          "origen": "local",
+          "base": false,
+          "manual": true
+        },
+        {
+          "nombre": "AutoCAD",
+          "origen": "local",
+          "base": false,
+          "nota": "Requiere licencia educativa",
+          "manual": true
+        },
+        {
+          "nombre": "LibreCAD",
+          "origen": "winget",
+          "id": "LibreCAD.LibreCAD",
+          "base": true
+        },
+        {
+          "nombre": "FreeCAD",
+          "origen": "winget",
+          "id": "FreeCAD.FreeCAD",
+          "base": false
+        }
+      ]
+    },
+    {
+      "nombre": "Calidad de software",
+      "programas": [
+        {
+          "nombre": "k6",
+          "origen": "winget",
+          "id": "GrafanaLabs.k6",
+          "base": false
+        },
+        {
+          "nombre": "SoapUI",
+          "origen": "winget",
+          "id": "SmartBear.SoapUI",
+          "base": true
+        },
+        {
+          "nombre": "Apache JMeter",
+          "origen": "zip",
+          "base": true,
+          "url": "https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.zip",
+          "sha256": "1977a9c9e366a35441d37f7ec45bbbb6c520e44231ce0e44045e68a080ee3770",
+          "destino": "C:\\Program Files\\Lab\\jmeter",
+          "accesos": [
+            {
+              "nombre": "JMeter",
+              "ruta": "C:\\Program Files\\Lab\\jmeter\\bin\\jmeterw.cmd"
+            }
+          ],
+          "requiere": "JDK 21 (Temurin)"
+        },
+        {
+          "nombre": "SonarQube Community",
+          "origen": "zip",
+          "base": false,
+          "url": "https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-26.12.0.136340.zip",
+          "sha256": "a434efb0be39926f8a50d0c06180e9746eb532f48a3e1077434ed0564b8a92ce",
+          "destino": "C:\\Lab\\sonarqube",
+          "requiere": "JDK 21 (Temurin)",
+          "conservar": true
+        },
+        {
+          "nombre": "WinMerge",
+          "origen": "winget",
+          "id": "WinMerge.WinMerge",
+          "base": true
+        }
+      ]
+    },
+    {
+      "nombre": "Investigacion y matematica",
+      "programas": [
+        {
+          "nombre": "Zotero",
+          "origen": "winget",
+          "id": "DigitalScholar.Zotero",
+          "base": true
+        },
+        {
+          "nombre": "MiKTeX",
+          "origen": "winget",
+          "id": "MiKTeX.MiKTeX",
+          "base": false
+        },
+        {
+          "nombre": "TeXstudio",
+          "origen": "winget",
+          "id": "TeXstudio.TeXstudio",
+          "base": false
+        },
+        {
+          "nombre": "JASP",
+          "origen": "winget",
+          "id": "JASP.JASP",
+          "base": true
+        },
+        {
+          "nombre": "Maxima",
+          "origen": "winget",
+          "id": "MaximaTeam.Maxima",
+          "base": false,
+          "alcance": "auto"
+        },
+        {
+          "nombre": "GeoGebra",
+          "origen": "winget",
+          "id": "GeoGebra.Classic",
+          "base": true
+        }
+      ]
+    }
+  ],
+  "extensionesVSCode": [
+    {
+      "grupo": "Java",
+      "id": "vscjava.vscode-java-pack",
+      "base": true
+    },
+    {
+      "grupo": "Java",
+      "id": "vscjava.vscode-gradle",
+      "base": true
+    },
+    {
+      "grupo": "Java",
+      "id": "vmware.vscode-boot-dev-pack",
+      "base": true
+    },
+    {
+      "grupo": "C y C++",
+      "id": "ms-vscode.cpptools-extension-pack",
+      "base": true
+    },
+    {
+      "grupo": "C y C++",
+      "id": "ms-vscode.cmake-tools",
+      "base": true
+    },
+    {
+      "grupo": "C y C++",
+      "id": "formulahendry.code-runner",
+      "base": true
+    },
+    {
+      "grupo": "C#",
+      "id": "ms-dotnettools.csharp",
+      "base": true
+    },
+    {
+      "grupo": "C#",
+      "id": "ms-dotnettools.csdevkit",
+      "base": true
+    },
+    {
+      "grupo": "Python",
+      "id": "ms-python.python",
+      "base": true
+    },
+    {
+      "grupo": "Python",
+      "id": "ms-python.debugpy",
+      "base": true
+    },
+    {
+      "grupo": "Python",
+      "id": "ms-toolsai.jupyter",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "astro-build.astro-vscode",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "dbaeumer.vscode-eslint",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "esbenp.prettier-vscode",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "ritwickdey.LiveServer",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "bradlc.vscode-tailwindcss",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "Angular.ng-template",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "Vue.volar",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "svelte.svelte-vscode",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "dsznajder.es7-react-js-snippets",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "bmewburn.vscode-intelephense-client",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "xdebug.php-debug",
+      "base": true
+    },
+    {
+      "grupo": "Datos",
+      "id": "ms-mssql.mssql",
+      "base": true
+    },
+    {
+      "grupo": "Datos",
+      "id": "mongodb.mongodb-vscode",
+      "base": true
+    },
+    {
+      "grupo": "Datos",
+      "id": "Oracle.sql-developer",
+      "base": true
+    },
+    {
+      "grupo": "Datos",
+      "id": "Prisma.prisma",
+      "base": true
+    },
+    {
+      "grupo": "Movil",
+      "id": "Dart-Code.flutter",
+      "base": true
+    },
+    {
+      "grupo": "General",
+      "id": "MS-CEINTL.vscode-language-pack-es",
+      "base": true
+    },
+    {
+      "grupo": "General",
+      "id": "eamodio.gitlens",
+      "base": true
+    },
+    {
+      "grupo": "General",
+      "id": "ms-azuretools.vscode-docker",
+      "base": true
+    },
+    {
+      "grupo": "General",
+      "id": "ms-vscode-remote.remote-wsl",
+      "base": true
+    },
+    {
+      "grupo": "General",
+      "id": "usernamehw.errorlens",
+      "base": true
+    },
+    {
+      "grupo": "General",
+      "id": "PKief.material-icon-theme",
+      "base": true
+    },
+    {
+      "grupo": "Java",
+      "id": "vscjava.vscode-spring-initializr",
+      "base": true
+    },
+    {
+      "grupo": "Java",
+      "id": "redhat.vscode-xml",
+      "base": true
+    },
+    {
+      "grupo": "C y C++",
+      "id": "ms-vscode.makefile-tools",
+      "base": false
+    },
+    {
+      "grupo": "C y C++",
+      "id": "franneck94.c-cpp-runner",
+      "base": false
+    },
+    {
+      "grupo": "C#",
+      "id": "patcx.vscode-nuget-gallery",
+      "base": false
+    },
+    {
+      "grupo": "Python",
+      "id": "ms-python.vscode-pylance",
+      "base": true
+    },
+    {
+      "grupo": "Python",
+      "id": "charliermarsh.ruff",
+      "base": true
+    },
+    {
+      "grupo": "Python",
+      "id": "ms-toolsai.datawrangler",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "formulahendry.auto-rename-tag",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "christian-kohler.path-intellisense",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "ecmel.vscode-html-css",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "unifiedjs.vscode-mdx",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "humao.rest-client",
+      "base": true
+    },
+    {
+      "grupo": "Web",
+      "id": "christian-kohler.npm-intellisense",
+      "base": false
+    },
+    {
+      "grupo": "Web",
+      "id": "neilbrayfield.php-docblocker",
+      "base": false
+    },
+    {
+      "grupo": "Web",
+      "id": "laravel.vscode-laravel",
+      "base": false
+    },
+    {
+      "grupo": "Web",
+      "id": "onecentlin.laravel-blade",
+      "base": false
+    },
+    {
+      "grupo": "Datos",
+      "id": "mechatroner.rainbow-csv",
+      "base": true
+    },
+    {
+      "grupo": "Datos",
+      "id": "REditorSupport.r",
+      "base": true
+    },
+    {
+      "grupo": "Datos",
+      "id": "mtxr.sqltools",
+      "base": false
+    },
+    {
+      "grupo": "Datos",
+      "id": "ckolkman.vscode-postgres",
+      "base": false
+    },
+    {
+      "grupo": "Datos",
+      "id": "cweijan.vscode-database-client2",
+      "base": false
+    },
+    {
+      "grupo": "Datos",
+      "id": "GrapeCity.gc-excelviewer",
+      "base": false
+    },
+    {
+      "grupo": "Movil",
+      "id": "Dart-Code.dart-code",
+      "base": true
+    },
+    {
+      "grupo": "Movil",
+      "id": "mathiasfrohlich.Kotlin",
+      "base": true
+    },
+    {
+      "grupo": "Movil",
+      "id": "msjsdiag.vscode-react-native",
+      "base": false
+    },
+    {
+      "grupo": "Movil",
+      "id": "expo.vscode-expo-tools",
+      "base": false
+    },
+    {
+      "grupo": "Compiladores y paradigmas",
+      "id": "mike-lischke.vscode-antlr4",
+      "base": true
+    },
+    {
+      "grupo": "Compiladores y paradigmas",
+      "id": "daohong-emilio.yash",
+      "base": true
+    },
+    {
+      "grupo": "Compiladores y paradigmas",
+      "id": "arthurwang.vsc-prolog",
+      "base": true
+    },
+    {
+      "grupo": "Compiladores y paradigmas",
+      "id": "maziac.asm-code-lens",
+      "base": true
+    },
+    {
+      "grupo": "Compiladores y paradigmas",
+      "id": "haskell.haskell",
+      "base": false
+    },
+    {
+      "grupo": "Compiladores y paradigmas",
+      "id": "rust-lang.rust-analyzer",
+      "base": false
+    },
+    {
+      "grupo": "Compiladores y paradigmas",
+      "id": "golang.go",
+      "base": false
+    },
+    {
+      "grupo": "Hardware",
+      "id": "teros-technology.teroshdl",
+      "base": true
+    },
+    {
+      "grupo": "Hardware",
+      "id": "mshr-h.veriloghdl",
+      "base": false
+    },
+    {
+      "grupo": "Hardware",
+      "id": "platformio.platformio-ide",
+      "base": false
+    },
+    {
+      "grupo": "Servidores",
+      "id": "ms-vscode-remote.remote-ssh",
+      "base": true
+    },
+    {
+      "grupo": "Servidores",
+      "id": "ms-vscode-remote.remote-containers",
+      "base": true
+    },
+    {
+      "grupo": "Servidores",
+      "id": "ms-vscode.powershell",
+      "base": true
+    },
+    {
+      "grupo": "Servidores",
+      "id": "redhat.vscode-yaml",
+      "base": true
+    },
+    {
+      "grupo": "Servidores",
+      "id": "hashicorp.terraform",
+      "base": false
+    },
+    {
+      "grupo": "Servidores",
+      "id": "ms-kubernetes-tools.vscode-kubernetes-tools",
+      "base": false
+    },
+    {
+      "grupo": "Servidores",
+      "id": "rogalmic.bash-debug",
+      "base": false
+    },
+    {
+      "grupo": "Servidores",
+      "id": "timonwong.shellcheck",
+      "base": false
+    },
+    {
+      "grupo": "Calidad",
+      "id": "SonarSource.sonarlint-vscode",
+      "base": true
+    },
+    {
+      "grupo": "Calidad",
+      "id": "ms-playwright.playwright",
+      "base": true
+    },
+    {
+      "grupo": "Calidad",
+      "id": "Orta.vscode-jest",
+      "base": false
+    },
+    {
+      "grupo": "Calidad",
+      "id": "vitest.explorer",
+      "base": false
+    },
+    {
+      "grupo": "Modelado y documentos",
+      "id": "jebbs.plantuml",
+      "base": true
+    },
+    {
+      "grupo": "Modelado y documentos",
+      "id": "hediet.vscode-drawio",
+      "base": true
+    },
+    {
+      "grupo": "Modelado y documentos",
+      "id": "bierner.markdown-mermaid",
+      "base": true
+    },
+    {
+      "grupo": "Modelado y documentos",
+      "id": "yzhang.markdown-all-in-one",
+      "base": true
+    },
+    {
+      "grupo": "Modelado y documentos",
+      "id": "tomoki1207.pdf",
+      "base": true
+    },
+    {
+      "grupo": "Modelado y documentos",
+      "id": "James-Yu.latex-workshop",
+      "base": false
+    },
+    {
+      "grupo": "Modelado y documentos",
+      "id": "streetsidesoftware.code-spell-checker",
+      "base": false
+    },
+    {
+      "grupo": "Modelado y documentos",
+      "id": "streetsidesoftware.code-spell-checker-spanish",
+      "base": false
+    },
+    {
+      "grupo": "General",
+      "id": "EditorConfig.EditorConfig",
+      "base": true
+    },
+    {
+      "grupo": "General",
+      "id": "mhutchie.git-graph",
+      "base": true
+    },
+    {
+      "grupo": "General",
+      "id": "ms-vsliveshare.vsliveshare",
+      "base": true
+    },
+    {
+      "grupo": "General",
+      "id": "GitHub.vscode-pull-request-github",
+      "base": false
+    },
+    {
+      "grupo": "General",
+      "id": "Gruntfuggly.todo-tree",
+      "base": false
+    },
+    {
+      "grupo": "General",
+      "id": "aaron-bond.better-comments",
+      "base": false
+    }
+  ],
+  "materias": {
+    "ISC-101 Introduccion a la Ingenieria": [
+      "PSeInt",
+      "Scratch",
+      "draw.io"
+    ],
+    "ISC-102 Programacion Estructurada": [
+      "PSeInt",
+      "Code::Blocks + MinGW",
+      "Visual Studio Code"
+    ],
+    "ISC-103 Programacion Orientada a Objetos": [
+      "JDK 21 (Temurin)",
+      "NetBeans (incluye GUI Builder)",
+      "Eclipse para Java",
+      "IntelliJ IDEA",
+      "Scene Builder (JavaFX)",
+      "SDK de JavaFX",
+      "Visual Studio Community"
+    ],
+    "ISC-204 Paradigmas de Programacion": [
+      "SWI-Prolog",
+      "Racket",
+      "Haskell (GHCup)",
+      "Python 3.13",
+      "Node.js LTS"
+    ],
+    "ISC-211 Estructuras de Datos": [
+      "Code::Blocks + MinGW",
+      "JDK 21 (Temurin)",
+      "Graphviz"
+    ],
+    "IE-326 Instalaciones Electricas": [
+      "CADe SIMU",
+      "LibreCAD",
+      "DIALux evo",
+      "AutoCAD"
+    ],
+    "MM y FS Matematica, Estadistica y Fisica": [
+      "GeoGebra",
+      "GNU Octave",
+      "Maxima",
+      "R",
+      "RStudio",
+      "JASP"
+    ],
+    "ISC-321 Fundamentos de Base de Datos": [
+      "SQL Server 2022 Express",
+      "SQL Server Management Studio 22",
+      "MySQL Workbench",
+      "XAMPP",
+      "DB Browser for SQLite",
+      "DBeaver"
+    ],
+    "ISC-351 y ISC-341 Contabilidad y Sistemas de Informacion": [
+      "LibreOffice",
+      "Microsoft 365",
+      "Power BI Desktop",
+      "Bizagi Modeler"
+    ],
+    "ISC-331 y ISC-332 Redes de Datos I y II": [
+      "Cisco Packet Tracer",
+      "GNS3",
+      "Wireshark",
+      "Nmap",
+      "PuTTY",
+      "Angry IP Scanner",
+      "iPerf3"
+    ],
+    "ISC-333 y ISC-334 Sistemas Operativos I y II": [
+      "VMware Workstation Pro",
+      "VirtualBox",
+      "WSL",
+      "Ubuntu 24.04 para WSL",
+      "Sysinternals",
+      "Code::Blocks + MinGW"
+    ],
+    "ISC-312 Teoria de la Computacion": [
+      "JFLAP",
+      "JDK 21 (Temurin)"
+    ],
+    "ISC-313 Compiladores": [
+      "Flex y Bison",
+      "ANTLR 4",
+      "JFLAP",
+      "Code::Blocks + MinGW",
+      "JDK 21 (Temurin)",
+      "NASM"
+    ],
+    "ISC-305 Programacion Web": [
+      "XAMPP",
+      "Composer",
+      "Node.js LTS",
+      "Visual Studio Code",
+      "Git",
+      "Postman",
+      "Figma",
+      "MongoDB Server",
+      "Apache Tomcat"
+    ],
+    "ISC-306 Analisis de Requerimientos": [
+      "StarUML",
+      "draw.io",
+      "Bizagi Modeler",
+      "Visual Paradigm Community",
+      "Figma"
+    ],
+    "ISC-336 Diseño Digital": [
+      "Logisim-evolution",
+      "Digital (hneemann)",
+      "GHDL (VHDL)",
+      "GTKWave",
+      "Intel Quartus Prime Lite",
+      "Proteus"
+    ],
+    "ISC-437 Arquitectura de Computadoras": [
+      "MARS (MIPS)",
+      "NASM",
+      "emu8086",
+      "Logisim-evolution",
+      "Arduino IDE"
+    ],
+    "ISC-407 Programacion Movil": [
+      "Android Studio",
+      "SDK de Flutter",
+      "Node.js LTS"
+    ],
+    "ISC-414 Inteligencia Artificial": [
+      "Anaconda",
+      "Python 3.13",
+      "SWI-Prolog",
+      "Weka",
+      "Ollama"
+    ],
+    "ISC-435 Administracion de Servidores": [
+      "VMware Workstation Pro",
+      "VirtualBox",
+      "Imagenes ISO (Ubuntu Server, Windows Server, Kali)",
+      "Docker Desktop",
+      "PuTTY",
+      "WinSCP",
+      "PowerShell 7"
+    ],
+    "ISC-422 Administracion de Base de Datos": [
+      "Oracle XE 21c",
+      "Oracle SQL Developer",
+      "SQL Server 2022 Express",
+      "SQL Server Management Studio 22",
+      "PostgreSQL 17",
+      "MongoDB Server",
+      "MongoDB Compass"
+    ],
+    "ISC-408 Ingenieria del Software": [
+      "StarUML",
+      "Git",
+      "GitHub Desktop",
+      "draw.io"
+    ],
+    "ISC-409 Calidad de Software": [
+      "Apache JMeter",
+      "SoapUI",
+      "Postman",
+      "SonarQube Community",
+      "k6"
+    ],
+    "ISC-442 y ISC-544 Seguridad y Auditoria Informatica": [
+      "Wireshark",
+      "Nmap",
+      "OWASP ZAP",
+      "Burp Suite Community",
+      "OpenSSL",
+      "Gpg4win",
+      "KeePassXC",
+      "VeraCrypt",
+      "Autopsy"
+    ],
+    "ISC-423 Ciencia de Datos": [
+      "Anaconda",
+      "R",
+      "RStudio",
+      "Power BI Desktop",
+      "Tableau Public",
+      "Orange",
+      "KNIME",
+      "Weka"
+    ],
+    "ISC-415 Tecnologias Emergentes": [
+      "Arduino IDE",
+      "Mosquitto (MQTT)",
+      "MQTT Explorer",
+      "Unity Hub",
+      "Docker Desktop",
+      "Ollama"
+    ],
+    "ISC-443, ISC-445 y ISC-546 Industria y Proyectos de TI": [
+      "ProjectLibre",
+      "GanttProject",
+      "LibreOffice"
+    ],
+    "ISC-552 Seminario de Investigacion": [
+      "Zotero",
+      "JASP",
+      "MiKTeX",
+      "TeXstudio",
+      "LibreOffice"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "usuarioAlumno": "Lab Sistemas",
+  "carpetasInstaladores": ["\\\\servidor\\lab\\instaladores"],
+  "carpetaEnUnidades": "LabInstaladores",
+  "espacioMinimoGB": 20,
+  "minutosPorPrograma": 30
+}
