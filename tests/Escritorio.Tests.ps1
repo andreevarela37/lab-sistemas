@@ -31,3 +31,15 @@ Describe 'Carpeta LabInstaladores del Escritorio' {
         (Test-Previo @($pt) ([pscustomobject]@{ espacioMinimoGB = 1; usuarioAlumno = 'x' })).Avisos | Should -BeNullOrEmpty
     }
 }
+Describe 'Get-Faltantes' {
+    It 'no marca como faltante lo descargable, lo del Escritorio, lo instalado ni lo manual' {
+        Mock Test-Detectado -ModuleName Ejecucion { $Programa.nombre -eq 'ya' }
+        Mock Find-InstaladorEscritorio -ModuleName Ejecucion { if ($Programa.nombre -eq 'escritorio') { 'C:\x.exe' } }
+        $p = foreach ($n in 'descarga', 'escritorio', 'ya', 'manual', 'falta') { [pscustomobject]@{ nombre = $n; origen = 'local'; archivo = @('zz*.exe'); manual = ($n -eq 'manual') } }
+        $p[0] | Add-Member url 'https://x.org/a.zip'
+        (Get-Faltantes $p @('C:\no-existe')).nombre | Should -Be 'falta'
+    }
+    It 'la ventana usa la misma comprobacion que la revision previa' {
+        (Get-Content "$PSScriptRoot\..\src\Ventana.psm1" -Raw) | Should -Match 'Get-Faltantes'
+    }
+}

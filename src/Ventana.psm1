@@ -182,7 +182,7 @@ function Show-Laboratorio($Catalogo, $Ajustes, [hashtable]$Claves) {
             $todo = @(Get-TodosLosProgramas $d.Catalogo)
             $d.Previo = Test-Previo $todo $d.Ajustes
             $c = Get-CarpetasInstaladores $d.Ajustes
-            $d.Faltantes = @($todo | Where-Object { $_.origen -eq 'local' -and -not (Get-Campo $_ 'manual' $false) -and -not (Test-Detectado $_) -and -not (Find-InstaladorLocal $_ $c) } | ForEach-Object nombre)
+            $d.Faltantes = @(Get-Faltantes $todo $c | ForEach-Object nombre)
         } catch { $d.Error = $_.Exception.Message } finally { $d.Listo = $true }
     } $datos
 

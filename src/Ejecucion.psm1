@@ -27,6 +27,14 @@ function Add-Requisitos($Catalogo, [string[]]$Nombres) {
     Get-Seleccion $Catalogo @($elegidos)
 }
 
+# Programas cuyo instalador no esta en ningun sitio y que tampoco se pueden descargar.
+function Get-Faltantes($Programas, [string[]]$Carpetas) {
+    foreach ($p in $Programas) {
+        if ($p.origen -ne 'local' -or (Get-Campo $p 'url') -or (Get-Campo $p 'manual' $false)) { continue }
+        if (-not (Test-Detectado $p) -and -not (Find-InstaladorLocal $p $Carpetas) -and -not (Find-InstaladorEscritorio $p)) { $p }
+    }
+}
+
 # Todo lo que podria necesitar a una persona se revisa aqui, antes de empezar.
 function Test-Previo($Seleccion, $Ajustes) {
     $avisos = @(); $bloqueos = @()
@@ -36,11 +44,7 @@ function Test-Previo($Seleccion, $Ajustes) {
     if ($libre -lt $Ajustes.espacioMinimoGB) { $bloqueos += "Quedan $libre GB libres; hacen falta al menos $($Ajustes.espacioMinimoGB) GB" }
     if (@($Seleccion | Where-Object origen -eq 'winget') -and -not (Repair-Winget)) { $bloqueos += 'winget no funciona en esta cuenta y no se pudo reparar' }
     $carpetas = Get-CarpetasInstaladores $Ajustes
-    foreach ($p in $Seleccion) {
-        if ($p.origen -eq 'local' -and -not (Get-Campo $p 'url') -and -not (Get-Campo $p 'manual' $false) -and -not (Test-Detectado $p) -and -not (Find-InstaladorLocal $p $carpetas) -and -not (Find-InstaladorEscritorio $p)) {
-            $avisos += "$($p.nombre): falta el instalador ($($p.archivo -join ' o ')); se omitira"
-        }
-    }
+    foreach ($p in (Get-Faltantes $Seleccion $carpetas)) { $avisos += "$($p.nombre): falta el instalador ($($p.archivo -join ' o ')); se omitira" }
     if (-not (Test-CuentaLocal $Ajustes.usuarioAlumno)) { $avisos += "No existe la cuenta '$($Ajustes.usuarioAlumno)'; no se configuraran las extensiones" }
     [pscustomobject]@{ Avisos = $avisos; Bloqueos = $bloqueos }
 }
