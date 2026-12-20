@@ -25,12 +25,13 @@
     <DockPanel DockPanel.Dock="Top" Margin="20,14,20,6" x:Name="Barra">
       <TextBox x:Name="Buscar" DockPanel.Dock="Right" Width="200" Padding="6,5" VerticalContentAlignment="Center"/>
       <TextBlock DockPanel.Dock="Right" Text="Buscar" Margin="16,0,8,0" VerticalAlignment="Center"/>
-      <ComboBox x:Name="Materias" DockPanel.Dock="Right" Width="340" VerticalContentAlignment="Center"/>
+      <ComboBox x:Name="Materias" DockPanel.Dock="Right" Width="300" VerticalContentAlignment="Center"/>
       <TextBlock DockPanel.Dock="Right" Text="Agregar materia" Margin="16,0,8,0" VerticalAlignment="Center"/>
       <StackPanel Orientation="Horizontal">
         <Button x:Name="Base" Content="Base"/>
         <Button x:Name="Todos" Content="Todos"/>
-        <Button x:Name="Limpiar" Content="Limpiar"/>
+        <Button x:Name="Limpiar" Content="Desmarcar"/>
+        <Button x:Name="Archivos" Content="Archivos de alumnos" ToolTip="Muestra lo que se limpiaria al final del periodo. No borra nada."/>
       </StackPanel>
     </DockPanel>
 

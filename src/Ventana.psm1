@@ -9,7 +9,7 @@ function New-Ventana($Catalogo, [hashtable]$Claves = @{}) {
     $w = [Windows.Markup.XamlReader]::Parse($xaml)
     $v = @{ Ventana = $w; Casillas = [ordered]@{}; Categorias = @{}; Tarjetas = @{}; Programas = @{}; PanelesClave = @{}; CajasClave = @{}
         Bloqueos = @('Revisando el equipo...'); Pausa = $false; Corriendo = $false; AlCambiar = $null }
-    foreach ($n in 'Equipo', 'Barra', 'Buscar', 'Materias', 'Base', 'Todos', 'Limpiar', 'Claves', 'Ejecutar', 'TodasExtensiones', 'Reiniciar', 'Avance', 'Estado', 'ZonaProgramas', 'Tarjetas', 'Resultados') {
+    foreach ($n in 'Equipo', 'Barra', 'Buscar', 'Materias', 'Base', 'Todos', 'Limpiar', 'Archivos', 'Claves', 'Ejecutar', 'TodasExtensiones', 'Reiniciar', 'Avance', 'Estado', 'ZonaProgramas', 'Tarjetas', 'Resultados') {
         $v["ui$n"] = $w.FindName($n)
     }
     $v.uiEquipo.Text = $env:COMPUTERNAME
@@ -53,6 +53,8 @@ function New-Ventana($Catalogo, [hashtable]$Claves = @{}) {
     $v.uiBase.Add_Click({ param($s, $e) Set-Marcados $s.Tag (Get-NombresBase $s.Tag) })
     $v.uiTodos.Add_Click({ param($s, $e) Set-Marcados $s.Tag (Get-NombresElegibles $s.Tag) })
     $v.uiLimpiar.Add_Click({ param($s, $e) Set-Marcados $s.Tag @() })
+    $v.uiArchivos.Tag = "$PSScriptRoot\VerLimpieza.ps1"
+    $v.uiArchivos.Add_Click({ param($s, $e) Start-Process "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$($s.Tag)`"" })
 
     Set-Marcados $v (Get-NombresBase $v)
     $v

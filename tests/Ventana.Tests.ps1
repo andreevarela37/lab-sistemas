@@ -14,6 +14,12 @@ Describe 'Ventana' {
         Set-Marcados $v (Get-NombresElegibles $v)
         (Get-Marcados $v).Count | Should -Be @($todos | Where-Object { -not (Get-Campo $_ 'manual' $false) -and -not (Get-Campo $_ 'alternativa' $false) }).Count
     }
+    It 'el boton de archivos de alumnos abre la lista en otro proceso' {
+        Mock Start-Process -ModuleName Ventana { }
+        $v.uiArchivos.RaiseEvent((New-Object Windows.RoutedEventArgs ([Windows.Controls.Primitives.ButtonBase]::ClickEvent)))
+        Should -Invoke Start-Process -ModuleName Ventana -Times 1 -Exactly -ParameterFilter { "$ArgumentList" -match '-STA .*src\\VerLimpieza\.ps1"$' }
+        Test-Path "$PSScriptRoot\..\src\VerLimpieza.ps1" | Should -BeTrue
+    }
     It 'Limpiar no deja nada' { Set-Marcados $v @(); @(Get-Marcados $v).Count | Should -Be 0 }
     It 'una materia agrega sus programas sin quitar los demas' {
         Set-Marcados $v @('Git'); Add-Materia $v $cat 'ISC-312 Teoria de la Computacion'

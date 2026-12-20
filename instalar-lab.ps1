@@ -6,7 +6,7 @@
     param($Aqui)
     $ErrorActionPreference = 'Stop'
     $repo = 'andreevarela37/lab-sistemas'
-    $version = 'v1.0.1'
+    $version = 'v1.1.0'
     $destino = "$env:ProgramFiles\LabSistemas"
     $ps = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12

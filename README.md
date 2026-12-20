@@ -24,4 +24,8 @@ powershell -ExecutionPolicy Bypass -File .\instalar-lab.ps1
 4. Pulsa **RUN TWEAKS**.
 5. Espera el resumen. Si lo ejecutaste desde Lab Sistemas, las extensiones también quedan listas; si fue desde Administrador, se instalan la próxima vez que entres en Lab Sistemas.
 
+## Archivos de alumnos
+
+El botón **Archivos de alumnos** muestra lo que se limpiaría al final del periodo en la cuenta Lab Sistemas, en las carpetas públicas y en `htdocs`. Por ahora **solo es una lista: no borra ni mueve nada**.
+
 Los registros quedan en `C:\Program Files\LabSistemas\registros`.
