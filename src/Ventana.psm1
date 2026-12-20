@@ -9,7 +9,7 @@ function New-Ventana($Catalogo, [hashtable]$Claves = @{}) {
     $w = [Windows.Markup.XamlReader]::Parse($xaml)
     $v = @{ Ventana = $w; Casillas = [ordered]@{}; Categorias = @{}; Tarjetas = @{}; Programas = @{}; PanelesClave = @{}; CajasClave = @{}
         Bloqueos = @('Revisando el equipo...'); Pausa = $false; Corriendo = $false; AlCambiar = $null }
-    foreach ($n in 'Equipo', 'Barra', 'Buscar', 'Materias', 'Base', 'Todos', 'Limpiar', 'Archivos', 'Claves', 'Ejecutar', 'TodasExtensiones', 'Reiniciar', 'Avance', 'Estado', 'ZonaProgramas', 'Tarjetas', 'Resultados') {
+    foreach ($n in 'Equipo', 'Barra', 'Buscar', 'Base', 'Todos', 'Limpiar', 'Limpieza', 'Claves', 'Ejecutar', 'TodasExtensiones', 'Reiniciar', 'Avance', 'Estado', 'ZonaProgramas', 'Tarjetas', 'Resultados') {
         $v["ui$n"] = $w.FindName($n)
     }
     $v.uiEquipo.Text = $env:COMPUTERNAME
@@ -45,16 +45,13 @@ function New-Ventana($Catalogo, [hashtable]$Claves = @{}) {
         [void]$v.uiClaves.Children.Add($fila)
     }
 
-    foreach ($m in $Catalogo.materias.PSObject.Properties.Name) { [void]$v.uiMaterias.Items.Add($m) }
-    $v.uiMaterias.Tag = @{ V = $v; Catalogo = $Catalogo }
-    $v.uiMaterias.Add_SelectionChanged({ param($s, $e) if ($s.SelectedItem) { Add-Materia $s.Tag.V $s.Tag.Catalogo $s.SelectedItem } })
     $v.uiBuscar.Tag = $v; $v.uiBuscar.Add_TextChanged({ param($s, $e) Set-Filtro $s.Tag $s.Text })
     foreach ($b in 'uiBase', 'uiTodos', 'uiLimpiar') { $v[$b].Tag = $v }
     $v.uiBase.Add_Click({ param($s, $e) Set-Marcados $s.Tag (Get-NombresBase $s.Tag) })
     $v.uiTodos.Add_Click({ param($s, $e) Set-Marcados $s.Tag (Get-NombresElegibles $s.Tag) })
     $v.uiLimpiar.Add_Click({ param($s, $e) Set-Marcados $s.Tag @() })
-    $v.uiArchivos.Tag = "$PSScriptRoot\VerLimpieza.ps1"
-    $v.uiArchivos.Add_Click({ param($s, $e) Start-Process "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$($s.Tag)`"" })
+    $v.uiLimpieza.Tag = "$PSScriptRoot\Limpieza.ps1"
+    $v.uiLimpieza.Add_Click({ param($s, $e) Start-Process "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$($s.Tag)`"" })
 
     Set-Marcados $v (Get-NombresBase $v)
     $v
@@ -69,13 +66,6 @@ function Set-Marcados($V, [string[]]$Nombres) {
     foreach ($n in $V.Casillas.Keys) { $V.Casillas[$n].IsChecked = $V.Casillas[$n].IsEnabled -and $n -in $Nombres }
     $V.Pausa = $false
     Update-Vista $V
-}
-
-# Marca los programas de la materia y lo que estos requieren, sin tocar el resto.
-function Add-Materia($V, $Catalogo, [string]$Materia) {
-    $nuevos = @(Get-ProgramasDeMateria $Catalogo $Materia)
-    $nuevos += @($nuevos | ForEach-Object { Get-Campo $V.Programas[$_] 'requiere' @() })
-    Set-Marcados $V (@(Get-Marcados $V) + $nuevos)
 }
 
 function Get-CasillasDe($V, [string]$Categoria) {

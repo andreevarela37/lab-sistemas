@@ -1,4 +1,4 @@
-# Simulacion de la limpieza de fin de periodo: solo lee y lista. Aqui no se borra nada.
+# Limpieza de fin de periodo. Solo se borra lo marcado como Limpiar, y solo despues de confirmar.
 $script:Siempre = 'LabInstaladores', 'desktop.ini', 'Thumbs.db'
 $script:Xampp = 'dashboard', 'img', 'webalizer', 'xampp', 'index.php', 'favicon.ico', 'applications.html', 'bitnami.css'
 $script:Disco = 'Windows', 'Windows.old', 'Program Files', 'Program Files (x86)', 'ProgramData', 'Users', 'PerfLogs', 'Recovery', 'System Volume Information',
@@ -47,4 +47,40 @@ function Get-PlanLimpieza([string]$Perfil, [string]$Disco = $env:SystemDrive) {
     }
 }
 
-Export-ModuleMember -Function Get-PlanLimpieza
+# Borra sin seguir enlaces: de un enlace se quita el enlace, nunca lo que hay al otro lado.
+# Devuelve lo que no se pudo borrar, normalmente porque esta abierto.
+function Remove-Arbol([string]$Ruta) {
+    try {
+        $a = [IO.File]::GetAttributes($Ruta)
+        $esCarpeta = [bool]($a -band [IO.FileAttributes]::Directory)
+        if ($esCarpeta -and -not ($a -band [IO.FileAttributes]::ReparsePoint)) {
+            foreach ($h in [IO.Directory]::GetFileSystemEntries($Ruta)) { Remove-Arbol $h }
+        }
+        if ($a -band [IO.FileAttributes]::ReadOnly) { [IO.File]::SetAttributes($Ruta, [IO.FileAttributes]::Normal) }
+        if ($esCarpeta) { [IO.Directory]::Delete($Ruta, $false) } else { [IO.File]::Delete($Ruta) }
+    } catch { $Ruta }
+}
+
+# La cuenta que tiene abierto el escritorio, aunque la ventana se haya autorizado con Administrador.
+function Get-PerfilSesion {
+    $sesion = [Diagnostics.Process]::GetCurrentProcess().SessionId
+    $p = Get-CimInstance Win32_Process -Filter "Name='explorer.exe' AND SessionId=$sesion" | Select-Object -First 1
+    if (-not $p) { throw 'No se encontro la sesion abierta' }
+    $sid = (Invoke-CimMethod -InputObject $p -MethodName GetOwnerSid).Sid
+    (Get-CimInstance Win32_UserProfile -Filter "SID='$sid'").LocalPath
+}
+
+function Start-Limpieza([string]$Perfil, [string]$Disco, [scriptblock]$Confirmar, [scriptblock]$Avisar) {
+    $plan = @(Get-PlanLimpieza $Perfil $Disco | Where-Object Accion -eq 'Limpiar')
+    if (-not $plan) { & $Avisar 'No hay nada que limpiar.'; return }
+    $gb = ($plan | Measure-Object MB -Sum).Sum / 1024
+    $lugares = ($plan | Group-Object Lugar | ForEach-Object { "  - $($_.Name): $($_.Count)" }) -join "`n"
+    $si = & $Confirmar ("Se borraran {0} elementos ({1:N1} GB) de:`n{2}`n`n{3}`n`nEsto no se puede deshacer. Continuar?" -f $plan.Count, $gb, $Perfil, $lugares)
+    if ($si -ne $true) { return }
+    $mal = @($plan | Where-Object { @(Remove-Arbol "\\?\$($_.Ruta)").Count })
+    $texto = 'Limpieza terminada: {0} elementos borrados.' -f ($plan.Count - $mal.Count)
+    if ($mal) { $texto += "`n`n$($mal.Count) no se pudieron borrar por completo. Cierra los programas abiertos y repite:`n" + (($mal | Select-Object -First 10 | ForEach-Object { "  - $($_.Ruta)" }) -join "`n") }
+    & $Avisar $texto
+}
+
+Export-ModuleMember -Function Get-PlanLimpieza, Get-PerfilSesion, Start-Limpieza

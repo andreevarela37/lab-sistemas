@@ -33,13 +33,41 @@ Describe 'Get-PlanLimpieza' {
         [IO.Directory]::Delete("$p\Documents\Enlace")
     }
     It 'un perfil que no existe es un error, no una lista vacia' { { Get-PlanLimpieza "$c\Users\nadie" $c } | Should -Throw '*no existe*' }
-    It 'el modulo no contiene ninguna orden que borre o mueva' {
-        foreach ($f in 'src\Limpiar.psm1', 'src\VerLimpieza.ps1') {
-            $a = [Management.Automation.Language.Parser]::ParseFile((Resolve-Path "$PSScriptRoot\..\$f"), [ref]$null, [ref]$null)
-            $ordenes = $a.FindAll({ $args[0] -is [Management.Automation.Language.CommandAst] }, $true) | ForEach-Object { $_.GetCommandName() }
-            $ordenes | Should -Not -BeNullOrEmpty
-            $ordenes | Where-Object { $_ -match '^(Remove|Move|Clear|Set|Rename|Copy|New-Item|Start|Invoke)|^(del|rm|rd|ri|mv|erase|robocopy|cmd)' } | Should -BeNullOrEmpty
-            $a.Extent.Text | Should -Not -Match '\.Delete|::Move'
-        }
+}
+Describe 'Limpieza' {
+    BeforeEach {
+        $c = "$TestDrive\d$(Get-Random)"; $p = "$c\Users\Alumno"; $ajeno = "$c\Users\Instructor\Documents\examen.docx"
+        Archivo $ajeno; Archivo "$p\Desktop\tarea\src\A.java" 1MB; Archivo "$p\Documents\b.txt"; Archivo "$p\Desktop\Eclipse.lnk"
+        Archivo "$p\Desktop\LabInstaladores\o.zip"; Archivo "$p\OneDrive\nube.txt"; Archivo "$c\Proyecto Juan\a.cpp"; Archivo "$c\xampp\htdocs\tienda\i.php"
     }
+    It 'sin confirmar no borra nada' {
+        Start-Limpieza $p $c { param($t) $false } { param($t) }
+        foreach ($r in "$p\Desktop\tarea\src\A.java", "$p\Documents\b.txt") { Test-Path $r | Should -BeTrue }
+    }
+    It 'al confirmar borra lo del alumno y respeta lo demas' {
+        $script:pregunta = ''; $script:aviso = ''
+        Start-Limpieza $p $c { param($t) $script:pregunta = $t; $true } { param($t) $script:aviso = $t }
+        foreach ($r in "$p\Desktop\tarea", "$p\Documents\b.txt", "$c\xampp\htdocs\tienda") { Test-Path $r | Should -BeFalse }
+        foreach ($r in $ajeno, "$p\Desktop\Eclipse.lnk", "$p\Desktop\LabInstaladores\o.zip", "$p\OneDrive\nube.txt", "$c\Proyecto Juan\a.cpp", "$p\Desktop", "$p\Documents") { Test-Path $r | Should -BeTrue }
+        $script:pregunta | Should -Match ([regex]::Escape($p)); $script:pregunta | Should -Match '3 elementos'; $script:pregunta | Should -Match 'no se puede deshacer'
+        $script:aviso | Should -Match '3 elementos'
+    }
+    It 'un enlace dentro de una carpeta se quita sin borrar su destino' {
+        New-Item -ItemType Junction "$p\Desktop\tarea\trampa" -Target "$c\Users\Instructor\Documents" | Out-Null
+        Start-Limpieza $p $c { $true } { }
+        Test-Path "$p\Desktop\tarea" | Should -BeFalse; Test-Path $ajeno | Should -BeTrue
+    }
+    It 'borra archivos de solo lectura, como los de Git, y rutas muy largas' {
+        (Get-Item "$p\Desktop\tarea\src\A.java").IsReadOnly = $true
+        $l = '\\?\' + "$p\Desktop\tarea\" + ((1..8 | ForEach-Object { 'n' * 40 }) -join '\'); [void][IO.Directory]::CreateDirectory($l); [IO.File]::WriteAllText("$l\x.js", 'x')
+        Start-Limpieza $p $c { $true } { }
+        Test-Path "$p\Desktop\tarea" | Should -BeFalse
+    }
+    It 'un archivo abierto se informa y lo demas se borra' {
+        $h = [IO.File]::Open("$p\Desktop\tarea\src\A.java", 'Open', 'Read', 'None')
+        try { $script:aviso = ''; Start-Limpieza $p $c { $true } { param($t) $script:aviso = $t } } finally { $h.Close() }
+        Test-Path "$p\Documents\b.txt" | Should -BeFalse; Test-Path "$p\Desktop\tarea\src\A.java" | Should -BeTrue
+        $script:aviso | Should -Match '1 .*no se'
+    }
+    It 'la cuenta es la de la sesion abierta, sin depender de su nombre' { Get-PerfilSesion | Should -Be $env:USERPROFILE }
 }

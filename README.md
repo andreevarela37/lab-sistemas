@@ -20,12 +20,12 @@ powershell -ExecutionPolicy Bypass -File .\instalar-lab.ps1
 
 1. Conecta el USB con la carpeta `LabInstaladores` ([qué poner en ella](docs/instaladores-locales.md)).
 2. Espera a que termine la revisión del equipo.
-3. Elige: **Base**, una materia o casillas sueltas. Si tienes `claves.json` en el USB, las contraseñas aparecen puestas.
+3. Elige: **Base** o casillas sueltas. Si tienes `claves.json` en el USB, las contraseñas aparecen puestas.
 4. Pulsa **RUN TWEAKS**.
 5. Espera el resumen. Si lo ejecutaste desde Lab Sistemas, las extensiones también quedan listas; si fue desde Administrador, se instalan la próxima vez que entres en Lab Sistemas.
 
-## Archivos de alumnos
+## Limpieza
 
-El botón **Archivos de alumnos** muestra lo que se limpiaría al final del periodo en la cuenta Lab Sistemas, en las carpetas públicas y en `htdocs`. Por ahora **solo es una lista: no borra ni mueve nada**.
+El botón **Limpieza** borra los archivos de la cuenta que tenga la sesión abierta, las carpetas públicas y los sitios de `htdocs`. Antes muestra la cuenta, cuántos elementos son y pide confirmar. **No se puede deshacer.** No toca programas, accesos directos, `LabInstaladores`, OneDrive ni lo suelto en `C:\`.
 
 Los registros quedan en `C:\Program Files\LabSistemas\registros`.
